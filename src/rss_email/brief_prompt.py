@@ -87,8 +87,11 @@ MAJOR_STORY_RULE = (
     "appear as themes (set relevance_to_reader to null when they do not bear on the "
     "reader's job). This is a personal feed as much as a work feed. Major stories claim "
     "theme slots first: when the theme caps force a choice, drop a niche GENERAL theme, "
-    "never a major story. A major story carried only by an aggregator or wire source "
-    "(e.g. Techmeme) is still covered, citing that source."
+    "never a major story. The per-category limit binds too: when a major story's category "
+    "already has its full set of themes, it replaces that category's weakest theme, even a "
+    "work-relevant one. List a category's major-story themes first, ahead of its other "
+    "themes. A major story carried only by an aggregator or wire source (e.g. Techmeme) is "
+    "still covered, citing that source."
 )
 
 RUTHLESS_RULE = (
@@ -112,6 +115,8 @@ FIDELITY_RULE = (
     "- Never claim more than the article does. Theme names are not headlines: no "
     "sensationalising. Keep the source's hedges and partial attributions (\"partly blamed "
     "on\", \"alleged\", \"reportedly\").\n"
+    "- Keep numbers, durations and quantities exactly as the source gives them: never round "
+    "them up or stretch them (one week is not \"weeks\", tens is not \"hundreds\").\n"
     "- Distinguish agreed, announced, proposed, or expected from completed: an agreement "
     "to acquire is not an acquisition, a proposal is not a law.\n"
     "- Use TODAY to judge timing: never describe an event as upcoming when it may already "

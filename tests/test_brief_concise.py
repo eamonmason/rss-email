@@ -74,6 +74,7 @@ def test_prompt_has_date_caps_fidelity_and_no_verdict():
     assert "the 5-6 articles" in flat
     assert FIDELITY_RULE in prompt
     assert "an agreement to acquire is not an acquisition" in prompt
+    assert "Keep numbers, durations and quantities exactly as the source gives them" in flat
     assert "week_verdict" not in prompt
     assert "{" + "MAX_TOTAL_THEMES}" not in prompt
 

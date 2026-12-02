@@ -264,6 +264,11 @@ def test_build_prompt_includes_source_and_rules():
     assert "Major stories claim theme slots first" in prompt
     assert "never a reason to drop a major story" in prompt
     assert "cite articles ONLY by their numeric ID" in prompt
+    # The per-category cap binds too: a full category gives up its weakest theme,
+    # work-relevant or not, and major stories come first so _enforce_caps keeps them.
+    flat = " ".join(prompt.split())
+    assert "even a work-relevant one" in flat
+    assert "List a category's major-story themes first" in flat
     # High-tier source is presented before the deprioritised one.
     assert prompt.index("From HN") < prompt.index("Aggregated")
 
