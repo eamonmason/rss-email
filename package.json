@@ -16,8 +16,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@aws-sdk/client-sns": "^3.1189.0",
-    "aws-cdk": "^2.1150.0",
+    "@aws-sdk/client-sns": "^3.1193.0",
+    "aws-cdk": "^2.1151.0",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.x",
     "dotenv": "^18.x",
@@ -28,8 +28,8 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "ts-node": "^10.9.1",
-    "tsx": "^4.23.15",
-    "typescript": "~7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "~7.1.2"
   },
   "overrides": {
     "fast-uri": ">=3.1.2",
