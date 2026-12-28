@@ -4,8 +4,8 @@
   "description": "Lambda function to forward CloudWatch logs to SNS",
   "main": "log_forwarder.js",
   "dependencies": {
-    "@aws-sdk/client-sns": "^3.1193.0",
-    "fast-xml-parser": "^5.12.1"
+    "@aws-sdk/client-sns": "^3.1197.0",
+    "fast-xml-parser": "^5.12.2"
   },
   "directories": {
     "test": "tests"

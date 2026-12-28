@@ -16,12 +16,12 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@aws-sdk/client-sns": "^3.1193.0",
-    "aws-cdk": "^2.1151.0",
+    "@aws-sdk/client-sns": "^3.1197.0",
+    "aws-cdk": "^2.1152.0",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.x",
     "dotenv": "^18.x",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "source-map-support": "^0.x",
     "ts-node": "^10.x"
   },
