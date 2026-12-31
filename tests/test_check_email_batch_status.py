@@ -51,7 +51,11 @@ def test_lambda_handler_in_progress(
     assert result["request_counts"]["succeeded"] == 3
     assert result["request_counts"]["errored"] == 1
 
-    # Verify API calls
+    # Verify API calls, including the short timeout that keeps a stalled request
+    # from using up the whole Lambda timeout
+    mock_anthropic.assert_called_once_with(
+        api_key="test-api-key", timeout=10.0, max_retries=1
+    )
     mock_anthropic.return_value.messages.batches.retrieve.assert_called_once_with(
         "batch-123"
     )
