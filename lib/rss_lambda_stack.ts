@@ -313,7 +313,10 @@ export class RSSEmailStack extends cdk.Stack {
       },
       role: role,
       layers: [layer],
-      timeout: cdk.Duration.seconds(30)
+      // The 128 MB default is not enough: this used 126-128 MB and timed out in
+      // startup (importing anthropic and boto3) on 30 and 31 December 2026.
+      memorySize: 512,
+      timeout: cdk.Duration.seconds(60)
     });
 
     const retrieveAndSendEmailFunction = new lambda.Function(this, 'RetrieveAndSendEmailFunction', {

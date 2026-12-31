@@ -9,6 +9,11 @@ import boto3
 
 logger = logging.getLogger(__name__)
 
+# Keep a stalled status request well inside the 60s Lambda timeout, so it raises a
+# logged error instead of the function being killed. Step Functions retries on top.
+API_TIMEOUT_SECONDS = 10.0
+API_MAX_RETRIES = 1
+
 
 def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:  # pylint: disable=W0613
     """
@@ -66,7 +71,11 @@ def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:  # py
             "Parameter"
         ]["Value"]
 
-        client = anthropic.Anthropic(api_key=api_key)
+        client = anthropic.Anthropic(
+            api_key=api_key,
+            timeout=API_TIMEOUT_SECONDS,
+            max_retries=API_MAX_RETRIES,
+        )
         message_batch = client.messages.batches.retrieve(batch_id)
 
         logger.info(
